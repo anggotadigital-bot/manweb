@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bantuan Cybermalware - Mandala Putra</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .background-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 120px;
+            height: 120px;
+            right: 20%;
+            animation-delay: 3s;
+        }
+
+        .shape3 {
+            width: 60px;
+            height: 60px;
+            left: 50%;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-100px) rotate(120deg); }
+            66% { transform: translateY(100px) rotate(240deg); }
+        }
+
+        .container {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--secondary) 0%, #059669 100%);
+            color: var(--white);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #d97706 100%);
+            color: var(--white);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            color: var(--white);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .status-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .status-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+        }
+
+        .status-submitted { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .status-review { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .status-processing { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .status-approved { background: linear-gradient(135deg, #10b981, #059669); }
+        .status-rejected { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+        .status-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .status-description {
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            background: var(--light);
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .timeline-item.active {
+            opacity: 1;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-item.active .timeline-icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: var(--light);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.show {
+            display: flex;
+        }
+
+        .notification-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), #059669);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .notification-content h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .notification-content p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-spinner.show {
+            display: block;
+        }
+
+        /* Auto Progress Controls */
+        .auto-progress-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .auto-progress-container.show {
+            display: block;
+        }
+
+        .auto-progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .auto-progress-title {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .countdown-circle {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            margin: 0 auto 10px;
+        }
+
+        .countdown-svg {
+            transform: rotate(-90deg);
+        }
+
+        .countdown-bg {
+            fill: none;
+            stroke: var(--light);
+            stroke-width: 4;
+        }
+
+        .countdown-progress {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 4;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+
+        .countdown-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .auto-progress-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .auto-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auto-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .auto-btn:not(.active) {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .auto-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        .speed-control label {
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        .speed-control input[type="range"] {
+            width: 100px;
+        }
+
+        .speed-value {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .auto-progress-container {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-shape shape1"></div>
+        <div class="floating-shape shape2"></div>
+        <div class="floating-shape shape3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-shield-virus"></i> Bantuan Cybermalware</h1>
+            <p>Mandala Putra - Solusi Keamanan Digital Anda</p>
+        </header>
+
+        <div class="content">
+            <!-- Page 1: Form Pengajuan -->
+            <div class="page active" id="page-form">
+                <h2 style="margin-bottom: 30px; color: var(--dark);">
+                    <i class="fas fa-file-alt"></i> Form Pengajuan Bantuan
+                </h2>
+                
+                <form id="submissionForm">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap *</label>
+                        <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap Anda">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telepon">Nomor Telepon *</label>
+                        <input type="tel" id="telepon" name="telepon" required placeholder="+62 812-3456-7890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jenis">Jenis Bantuan *</label>
+                        <select id="jenis" name="jenis" required>
+                            <option value="">-- Pilih Jenis Bantuan --</option>
+                            <option value="virus-removal">Pembersihan Virus</option>
+                            <option value="malware-protection">Perlindungan Malware</option>
+                            <option value="data-recovery">Pemulihan Data</option>
+                            <option value="system-security">Keamanan Sistem</option>
+                            <option value="emergency-response">Tanggap Darurat</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deskripsi">Deskripsi Masalah *</label>
+                        <textarea id="deskripsi" name="deskripsi" required placeholder="Jelaskan masalah yang Anda alami secara detail..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urgensi">Tingkat Urgensi *</label>
+                        <select id="urgensi" name="urgensi" required>
+                            <option value="">-- Pilih Tingkat Urgensi --</option>
+                            <option value="rendah">Rendah</option>
+                            <option value="sedang">Sedang</option>
+                            <option value="tinggi">Tinggi</option>
+                            <option value="kritis">Kritis</option>
+                        </select>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Ajukan Bantuan
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                        <button type="button" class="btn btn-warning" onclick="startDemo()">
+                            <i class="fas fa-play"></i> Demo Otomatis
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Page 2: Status Submitted -->
+            <div class="page" id="page-submitted">
+                <div class="status-card">
+                    <div class="status-icon status-submitted">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2 class="status-title">Pengajuan Diterima!</h2>
+                    <p class="status-description">
+                        Terima kasih! Pengajuan bantuan Anda telah berhasil kami terima. 
+                        Tim kami akan segera memproses pengajuan Anda.
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">Nomor Tiket</div>
+                        <div class="info-value" id="ticketNumber">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Tanggal Pengajuan</div>
+                        <div class="info-value" id="submissionDate">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Jenis Bantuan</div>
+                        <div class="info-value" id="jenisBantuan">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Status Saat Ini</div>
+                        <div class="info-value">Submitted</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="simulateProgress()">
+                        <i class="fas fa-forward"></i> Simulasi Proses Selanjutnya
+                    </button>
+                    <button class="btn btn-secondary" onclick="goToForm()">
+                        <i class="fas fa-plus"></i> Ajukan Bantuan Baru
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page 3: Status Under Review -->
+            <div class="page" id="page-review">
+                <div class="status-card">
+                    <div class="status-icon status-review">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h2 class="status-title">Sedang Ditinjau</h2>
+                    <p class="status-description">
+                        Pengajuan Anda sedang dalam proses tinjauan oleh tim ahli kami. 
+                        Estimasi waktu: 1-2 jam.
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-item active">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div>
+                            <strong>Pengajuan Diterima</strong>
+                            <div style="color: #6b7280; font-size: 0.875rem;">Selesai</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item active">
+                        <div class="timeline-icon">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <div>
+                            <strong>Proses Tinjauan</strong>
+                            <div style="color: #6b7280; font-size: 0.875rem;">Sedang berlangsung</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <strong>Verifikasi</strong>
+                            <div style="color: #6b7280; font-size: 0.875rem;">Menunggu</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading-spinner show"></div>
+                <p style="text-align: center; color: #6b7280;">Mohon tunggu, tim kami sedang memeriksa detail pengajuan Anda...</p>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="simulateProgress()">
+                        <i class="fas fa-forward"></i> Lanjutkan Simulasi
+                    </button>
+                    <button class="btn btn-secondary" onclick="checkStatus()">
+                        <i class="fas fa-sync"></i> Periksa Status
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page 4: Status Processing -->
+            <div class="page" id="page-processing">
+                <div class="status-card">
+                    <div class="status-icon status-processing">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h2 class="status-title">Sedang Diproses</h2>
+                    <p class="status-description">
+                        Tim teknis kami sedang bekerja untuk menyelesaikan masalah Anda. 
+                        Proses ini memerlukan waktu 2-4 jam.
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">Petugas yang Bertugas</div>
+                        <div class="info-value">Tim Cyber Security Alpha</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Estimasi Selesai</div>
+                        <div class="info-value" id="estimasiSelesai">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Progress</div>
+                        <div class="info-value">60%</div>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-item active">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div>
+                            <strong>Pengajuan Diterima</strong>
+                        </div>
+                    </div>
+                    <div class="timeline-item active">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div>
+                            <strong>Tinjauan Selesai</strong>
+                        </div>
+                    </div>
+                    <div class="timeline-item active">
+                        <div class="timeline-icon">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <div>
+                            <strong>Proses Penanganan</strong>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <strong>Verifikasi Akhir</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="simulateProgress()">
+                        <i class="fas fa-forward"></i> Selesaikan Proses
+                    </button>
+                    <button class="btn btn-secondary" onclick="contactSupport()">
+                        <i class="fas fa-headset"></i> Hubungi Support
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page 5: Status Approved -->
+            <div class="page" id="page-approved">
+                <div class="status-card">
+                    <div class="status-icon status-approved">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2 class="status-title">Bantuan Berhasil Diselesaikan!</h2>
+                    <p class="status-description">
+                        Selamat! Masalah cybermalware Anda telah berhasil kami selesaikan. 
+                        Sistem Anda sekarang aman dan terlindungi.
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">Tanggal Selesai</div>
+                        <div class="info-value" id="tanggalSelesai">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Waktu Pengerjaan</div>
+                        <div class="info-value">3 Jam 45 Menit</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Jenis Malware Ditemukan</div>
+                        <div class="info-value">Trojan & Spyware</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Status Keamanan</div>
+                        <div class="info-value" style="color: var(--secondary);">100% Aman</div>
+                    </div>
+                </div>
+
+                <div style="background: #f0fdf4; border: 2px solid #10b981; border-radius: 10px; padding: 20px; margin: 20px 0;">
+                    <h3 style="color: #059669; margin-bottom: 10px;">
+                        <i class="fas fa-shield-alt"></i> Rekomendasi Keamanan
+                    </h3>
+                    <ul style="color: #064e3b; padding-left: 20px;">
+                        <li>Update antivirus secara berkala</li>
+                        <li>Hindari mengklik link mencurigakan</li>
+                        <li>Backup data penting secara rutin</li>
+                        <li>Gunakan password yang kuat</li>
+                    </ul>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="downloadReport()">
+                        <i class="fas fa-download"></i> Unduh Laporan
+                    </button>
+                    <button class="btn btn-primary" onclick="goToForm()">
+                        <i class="fas fa-plus"></i> Ajukan Bantuan Baru
+                    </button>
+                    <button class="btn btn-secondary" onclick="shareSuccess()">
+                        <i class="fas fa-share"></i> Bagikan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page 6: Status Rejected -->
+            <div class="page" id="page-rejected">
+                <div class="status-card">
+                    <div class="status-icon status-rejected">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <h2 class="status-title">Pengajuan Ditolak</h2>
+                    <p class="status-description">
+                        Mohon maaf, pengajuan Anda tidak dapat kami proses karena beberapa alasan. 
+                        Silakan periksa kembali data Anda dan ajukan kembali.
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%; background: linear-gradient(90deg, #ef4444, #dc2626);"></div>
+                    </div>
+                </div>
+
+                <div style="background: #fef2f2; border: 2px solid #ef4444; border-radius: 10px; padding: 20px; margin: 20px 0;">
+                    <h3 style="color: #dc2626; margin-bottom: 10px;">
+                        <i class="fas fa-exclamation-triangle"></i> Alasan Penolakan
+                    </h3>
+                    <ul style="color: #991b1b; padding-left: 20px;">
+                        <li>Dokumen yang dilampirkan tidak lengkap</li>
+                        <li>Informasi kontak tidak valid</li>
+                        <li>Jenis bantuan tidak sesuai dengan layanan kami</li>
+                    </ul>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">Tanggal Penolakan</div>
+                        <div class="info-value" id="tanggalDitolak">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Kode Penolakan</div>
+                        <div class="info-value">ERR-404</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="goToForm()">
+                        <i class="fas fa-redo"></i> Ajukan Ulang
+                    </button>
+                    <button class="btn btn-secondary" onclick="contactSupport()">
+                        <i class="fas fa-headset"></i> Hubungi Support
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto Progress Control Panel -->
+    <div class="auto-progress-container" id="autoProgressContainer">
+        <div class="auto-progress-header">
+            <div class="auto-progress-title">
+                <i class="fas fa-clock"></i>
+                <span>Auto Progress</span>
+            </div>
+            <button class="auto-btn" onclick="toggleAutoProgress()" id="autoToggleBtn">
+                <i class="fas fa-pause"></i>
+                <span>Pause</span>
+            </button>
+        </div>
+        
+        <div class="countdown-circle">
+            <svg class="countdown-svg" width="60" height="60">
+                <circle class="countdown-bg" cx="30" cy="30" r="26"></circle>
+                <circle class="countdown-progress" id="countdownProgress" cx="30" cy="30" r="26"
+                        stroke-dasharray="163.36" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="countdown-text" id="countdownText">5</div>
+        </div>
+        
+        <div class="speed-control">
+            <label>Kecepatan:</label>
+            <input type="range" id="speedSlider" min="1" max="10" value="5" onchange="updateSpeed()">
+            <span class="speed-value" id="speedValue">5s</span>
+        </div>
+        
+        <div class="auto-progress-controls">
+            <button class="auto-btn" onclick="resetAutoProgress()">
+                <i class="fas fa-redo"></i> Reset
+            </button>
+            <button class="auto-btn" onclick="skipToNext()">
+                <i class="fas fa-forward"></i> Skip
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="notification-content">
+            <h4>Verifikasi Berhasil!</h4>
+            <p>Pengajuan Anda telah berhasil diverifikasi</p>
+        </div>
+    </div>
+
+    <!-- Audio for notification -->
+    <audio id="successSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script>
+        let currentPage = 'form';
+        let submissionData = {};
+        let autoProgressInterval = null;
+        let countdownInterval = null;
+        let currentCountdown = 5;
+        let autoProgressSpeed = 5;
+        let isAutoProgressActive = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('submissionForm');
+            form.addEventListener('submit', handleSubmit);
+            
+            // Check for existing submission in localStorage
+            const savedData = localStorage.getItem('submissionData');
+            if (savedData) {
+                submissionData = JSON.parse(savedData);
+            }
+        });
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            submissionData = {
+                nama: formData.get('nama'),
+                email: formData.get('email'),
+                telepon: formData.get('telepon'),
+                jenis: formData.get('jenis'),
+                deskripsi: formData.get('deskripsi'),
+                urgensi: formData.get('urgensi'),
+                ticketNumber: 'TKT-' + Date.now(),
+                submissionDate: new Date().toLocaleString('id-ID')
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('submissionData', JSON.stringify(submissionData));
+            
+            // Show submitted page
+            showPage('submitted');
+            updateSubmittedInfo();
+            
+            // Show notification after 2 seconds
+            setTimeout(() => {
+                showNotification();
+                playSuccessSound();
+            }, 2000);
+        }
+
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                currentPage = pageId;
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateSubmittedInfo() {
+            document.getElementById('ticketNumber').textContent = submissionData.ticketNumber || '-';
+            document.getElementById('submissionDate').textContent = submissionData.submissionDate || '-';
+            document.getElementById('jenisBantuan').textContent = submissionData.jenis || '-';
+        }
+
+        function simulateProgress() {
+            const progressMap = {
+                'submitted': 'review',
+                'review': 'processing',
+                'processing': 'approved'
+            };
+            
+            const nextPage = progressMap[currentPage];
+            if (nextPage) {
+                if (nextPage === 'approved') {
+                    // Update completion date
+                    document.getElementById('tanggalSelesai').textContent = new Date().toLocaleString('id-ID');
+                    
+                    // Show notification for approval
+                    setTimeout(() => {
+                        showNotification();
+                        playSuccessSound();
+                    }, 1000);
+                }
+                
+                if (nextPage === 'processing') {
+                    // Update estimated completion
+                    const now = new Date();
+                    now.setHours(now.getHours() + 3);
+                    document.getElementById('estimasiSelesai').textContent = now.toLocaleString('id-ID');
+                }
+                
+                showPage(nextPage);
+            }
+        }
+
+        // Auto Progress Functions
+        function startDemo() {
+            // Fill form with demo data
+            document.getElementById('nama').value = 'Demo User';
+            document.getElementById('email').value = 'demo@example.com';
+            document.getElementById('telepon').value = '+62 812-3456-7890';
+            document.getElementById('jenis').value = 'virus-removal';
+            document.getElementById('deskripsi').value = 'Ini adalah demo pengajuan bantuan cybermalware untuk tujuan demonstrasi.';
+            document.getElementById('urgensi').value = 'tinggi';
+            
+            // Submit form
+            document.getElementById('submissionForm').dispatchEvent(new Event('submit'));
+            
+            // Start auto progress after a delay
+            setTimeout(() => {
+                startAutoProgress();
+            }, 3000);
+        }
+
+        function startAutoProgress() {
+            if (isAutoProgressActive) return;
+            
+            isAutoProgressActive = true;
+            document.getElementById('autoProgressContainer').classList.add('show');
+            document.getElementById('autoToggleBtn').innerHTML = '<i class="fas fa-pause"></i><span>Pause</span>';
+            document.getElementById('autoToggleBtn').classList.add('active');
+            
+            resetCountdown();
+            startCountdown();
+            
+            autoProgressInterval = setInterval(() => {
+                if (currentPage === 'approved' || currentPage === 'rejected' || currentPage === 'form') {
+                    stopAutoProgress();
+                    return;
+                }
+                
+                simulateProgress();
+                resetCountdown();
+            }, autoProgressSpeed * 1000);
+        }
+
+        function stopAutoProgress() {
+            isAutoProgressActive = false;
+            clearInterval(autoProgressInterval);
+            clearInterval(countdownInterval);
+            
+            document.getElementById('autoToggleBtn').innerHTML = '<i class="fas fa-play"></i><span>Play</span>';
+            document.getElementById('autoToggleBtn').classList.remove('active');
+        }
+
+        function toggleAutoProgress() {
+            if (isAutoProgressActive) {
+                stopAutoProgress();
+            } else {
+                startAutoProgress();
+            }
+        }
+
+        function resetCountdown() {
+            currentCountdown = autoProgressSpeed;
+            updateCountdownDisplay();
+        }
+
+        function startCountdown() {
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                currentCountdown -= 0.1;
+                if (currentCountdown <= 0) {
+                    currentCountdown = autoProgressSpeed;
+                }
+                updateCountdownDisplay();
+            }, 100);
+        }
+
+        function updateCountdownDisplay() {
+            const countdownText = document.getElementById('countdownText');
+            const countdownProgress = document.getElementById('countdownProgress');
+            
+            countdownText.textContent = Math.ceil(currentCountdown);
+            
+            const circumference = 2 * Math.PI * 26;
+            const offset = circumference - (currentCountdown / autoProgressSpeed) * circumference;
+            countdownProgress.style.strokeDashoffset = offset;
+        }
+
+        function updateSpeed() {
+            const speedSlider = document.getElementById('speedSlider');
+            autoProgressSpeed = parseInt(speedSlider.value);
+            document.getElementById('speedValue').textContent = autoProgressSpeed + 's';
+            
+            if (isAutoProgressActive) {
+                clearInterval(autoProgressInterval);
+                autoProgressInterval = setInterval(() => {
+                    if (currentPage === 'approved' || currentPage === 'rejected' || currentPage === 'form') {
+                        stopAutoProgress();
+                        return;
+                    }
+                    simulateProgress();
+                    resetCountdown();
+                }, autoProgressSpeed * 1000);
+            }
+            
+            resetCountdown();
+        }
+
+        function resetAutoProgress() {
+            if (currentPage !== 'form' && currentPage !== 'submitted') {
+                showPage('submitted');
+            }
+            resetCountdown();
+        }
+
+        function skipToNext() {
+            simulateProgress();
+            resetCountdown();
+        }
+
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        function playSuccessSound() {
+            const audio = document.getElementById('successSound');
+            audio.play().catch(e => console.log('Audio play failed:', e));
+        }
+
+        function resetForm() {
+            document.getElementById('submissionForm').reset();
+            stopAutoProgress();
+            document.getElementById('autoProgressContainer').classList.remove('show');
+        }
+
+        function goToForm() {
+            showPage('form');
+            resetForm();
+        }
+
+        function checkStatus() {
+            // Simulate checking status
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memeriksa...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-sync"></i> Periksa Status';
+                btn.disabled = false;
+                showNotification();
+            }, 2000);
+        }
+
+        function contactSupport() {
+            alert('Hubungi Support:\nEmail: support@mandalaputra.com\nTelepon: 1500-123\nWhatsApp: +62 812-3456-7890');
+        }
+
+        function downloadReport() {
+            // Create a simple text report
+            const report = `
+LAPORAN BANTUAN CYBERMALWARE
+Mandala Putra Security Solutions
+
+Nomor Tiket: ${submissionData.ticketNumber || 'N/A'}
+Tanggal: ${new Date().toLocaleString('id-ID')}
+Nama: ${submissionData.nama || 'N/A'}
+Email: ${submissionData.email || 'N/A'}
+Jenis Bantuan: ${submissionData.jenis || 'N/A'}
+
+Status: BERHASIL DISELESAIKAN
+Malware Ditemukan: Trojan & Spyware
+Aksi yang Diambil: 
+- Pembersihan sistem lengkap
+- Instalasi proteksi real-time
+- Update keamanan sistem
+
+Rekomendasi:
+- Update antivirus secara berkala
+- Backup data rutin
+- Hindari link mencurigakan
+
+Terima kasih telah mempercayakan keamanan digital Anda kepada kami.
+            `;
+            
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Laporan_${submissionData.ticketNumber || 'Report'}.txt`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showNotification();
+        }
+
+        function shareSuccess() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Bantuan Cybermalware Berhasil!',
+                    text: 'Masalah cybermalware saya telah berhasil diselesaikan oleh Mandala Putra. Terima kasih!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback - copy to clipboard
+                const text = 'Bantuan Cybermalware Berhasil oleh Mandala Putra!';
+                navigator.clipboard.writeText(text);
+                alert('Link berhasil disalin ke clipboard!');
+            }
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                goToForm();
+            }
+            if (e.key === ' ' && currentPage !== 'form') {
+                e.preventDefault();
+                toggleAutoProgress();
+            }
+        });
+    </script>
+</body>
+</html>
